@@ -1,0 +1,75 @@
+﻿id,class,field,case,input,expected,status,reason,source
+1,valid,name,"typical valid value","""Sample valu""",accepted,201,"a normal string value satisfies every constraint on name",generated
+2,valid,name,"Arabic text","""عبدالله""",accepted,201,"length is counted in characters, so 7 Arabic characters fit",generated
+3,valid,email,"typical valid value","""user@example.com""",accepted,201,"a normal email value satisfies every constraint on email",generated
+4,valid,email,"plus-tagged address","""user+tag@example.com""",accepted,201,"a plus tag in the local part is a valid email",generated
+5,valid,age,"typical valid value",58,accepted,201,"a normal integer value satisfies every constraint on age",generated
+6,valid,role,"allowed value ""admin""","""admin""",accepted,201,"""admin"" is in the allowed set for role",generated
+7,valid,role,"allowed value ""editor""","""editor""",accepted,201,"""editor"" is in the allowed set for role",generated
+8,valid,role,"allowed value ""viewer""","""viewer""",accepted,201,"""viewer"" is in the allowed set for role",generated
+9,valid,birthday,"typical valid value","""1979-07-02""",accepted,201,"a normal date value satisfies every constraint on birthday",generated
+10,valid,phone,"typical valid value","""+201001234567""",accepted,201,"a normal phone value satisfies every constraint on phone",generated
+11,valid,phone,"national format without plus","""01001234567""",accepted,201,"the leading plus is optional",generated
+12,valid,newsletter,true,true,accepted,201,"newsletter accepts true",generated
+13,valid,newsletter,false,false,accepted,201,"newsletter accepts false",generated
+14,boundary,name,"just below the minimum: 1 character","""a""",rejected,422,"1 character is just below the minimum and falls outside the limits of name (minimum 2 characters, maximum 20 characters)",generated
+15,boundary,name,"the minimum: 2 characters","""aa""",accepted,201,"2 characters is the minimum and still inside the limits of name (minimum 2 characters, maximum 20 characters)",generated
+16,boundary,name,"just below the maximum: 19 characters","""aaaaaaaaaaaaaaaaaaa""",accepted,201,"19 characters is just below the maximum and still inside the limits of name (minimum 2 characters, maximum 20 characters)",generated
+17,boundary,name,"the maximum: 20 characters","""aaaaaaaaaaaaaaaaaaaa""",accepted,201,"20 characters is the maximum and still inside the limits of name (minimum 2 characters, maximum 20 characters)",generated
+18,boundary,name,"just above the maximum: 21 characters","""aaaaaaaaaaaaaaaaaaaaa""",rejected,422,"21 characters is just above the maximum and falls outside the limits of name (minimum 2 characters, maximum 20 characters)",generated
+19,boundary,email,"just below the maximum: 59 characters","""aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@example.com""",accepted,201,"59 characters is just below the maximum and still inside the limits of email (maximum 60 characters)",generated
+20,boundary,email,"the maximum: 60 characters","""aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@example.com""",accepted,201,"60 characters is the maximum and still inside the limits of email (maximum 60 characters)",generated
+21,boundary,email,"just above the maximum: 61 characters","""aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@example.com""",rejected,422,"61 characters is just above the maximum and falls outside the limits of email (maximum 60 characters)",generated
+22,boundary,age,"just below the minimum: 17",17,rejected,422,"17 is just below the minimum and falls outside the limits of age (minimum 18, maximum 99)",generated
+23,boundary,age,"the minimum: 18",18,accepted,201,"18 is the minimum and still inside the limits of age (minimum 18, maximum 99)",generated
+24,boundary,age,"just below the maximum: 98",98,accepted,201,"98 is just below the maximum and still inside the limits of age (minimum 18, maximum 99)",generated
+25,boundary,age,"the maximum: 99",99,accepted,201,"99 is the maximum and still inside the limits of age (minimum 18, maximum 99)",generated
+26,boundary,age,"just above the maximum: 100",100,rejected,422,"100 is just above the maximum and falls outside the limits of age (minimum 18, maximum 99)",generated
+27,boundary,birthday,"just below the minimum: 1949-12-31","""1949-12-31""",rejected,422,"1949-12-31 is just below the minimum and falls outside the limits of birthday (minimum 1950-01-01, maximum 2008-12-31)",generated
+28,boundary,birthday,"the minimum: 1950-01-01","""1950-01-01""",accepted,201,"1950-01-01 is the minimum and still inside the limits of birthday (minimum 1950-01-01, maximum 2008-12-31)",generated
+29,boundary,birthday,"the maximum: 2008-12-31","""2008-12-31""",accepted,201,"2008-12-31 is the maximum and still inside the limits of birthday (minimum 1950-01-01, maximum 2008-12-31)",generated
+30,boundary,birthday,"just above the maximum: 2009-01-01","""2009-01-01""",rejected,422,"2009-01-01 is just above the maximum and falls outside the limits of birthday (minimum 1950-01-01, maximum 2008-12-31)",generated
+31,boundary,phone,"just below the minimum: 6 digits","""+123456""",rejected,422,"6 digits is just below the minimum and falls outside the limits of phone (minimum 7 digits, maximum 15 digits)",generated
+32,boundary,phone,"the minimum: 7 digits","""+1234567""",accepted,201,"7 digits is the minimum and still inside the limits of phone (minimum 7 digits, maximum 15 digits)",generated
+33,boundary,phone,"the maximum: 15 digits","""+123456789012345""",accepted,201,"15 digits is the maximum and still inside the limits of phone (minimum 7 digits, maximum 15 digits)",generated
+34,boundary,phone,"just above the maximum: 16 digits","""+1234567890123456""",rejected,422,"16 digits is just above the maximum and falls outside the limits of phone (minimum 7 digits, maximum 15 digits)",generated
+35,invalid,name,"number instead of text",12345,rejected,422,"name must be a string, a JSON number is rejected",generated
+36,invalid,email,"malformed email: has no @ sign","""plainaddress""",rejected,422,"""plainaddress"" has no @ sign",generated
+37,invalid,email,"malformed email: has no local part","""@example.com""",rejected,422,"""@example.com"" has no local part",generated
+38,invalid,email,"malformed email: has no domain","""user@""",rejected,422,"""user@"" has no domain",generated
+39,invalid,email,"malformed email: has two @ signs","""user@@example.com""",rejected,422,"""user@@example.com"" has two @ signs",generated
+40,invalid,email,"malformed email: contains a space","""user name@example.com""",rejected,422,"""user name@example.com"" contains a space",generated
+41,invalid,email,"duplicate of an existing value","""user@example.com""",rejected,422,"email must be unique and this value is already taken",generated
+42,invalid,age,"text instead of integer","""abc""",rejected,422,"age must be an integer, ""abc"" is not numeric",generated
+43,invalid,age,"fractional number",12.5,rejected,422,"age must be an integer, 12.5 has a fractional part",generated
+44,invalid,role,"value outside the allowed set","""not_allowed""",rejected,422,"""not_allowed"" is not one of: admin, editor, viewer",generated
+45,invalid,role,"wrong letter case","""ADMIN""",rejected,422,"allowed values are case-sensitive, ""ADMIN"" does not match ""admin""",generated
+46,invalid,birthday,"bad date: is not a date","""not-a-date""",rejected,422,"""not-a-date"" is not a date",generated
+47,invalid,birthday,"bad date: is a calendar date that does not exist","""2026-02-30""",rejected,422,"""2026-02-30"" is a calendar date that does not exist",generated
+48,invalid,birthday,"bad date: is not in Y-m-d format","""31/12/2026""",rejected,422,"""31/12/2026"" is not in Y-m-d format",generated
+49,invalid,birthday,"bad date: has month 13","""2026-13-01""",rejected,422,"""2026-13-01"" has month 13",generated
+50,invalid,phone,"letters in phone number","""call-me-maybe""",rejected,422,"phone accepts digits with an optional leading plus only",generated
+51,invalid,phone,"double plus prefix","""++201001234567""",rejected,422,"only one leading plus is allowed",generated
+52,invalid,newsletter,"word instead of boolean","""maybe""",rejected,422,"newsletter must be true or false, ""maybe"" is neither",generated
+53,invalid,newsletter,"number outside 0 and 1",2,rejected,422,"newsletter accepts only 0 and 1 as numbers",generated
+54,missing,name,"field omitted","(field omitted)",rejected,422,"name is required and was not sent",generated
+55,missing,name,"explicit null",null,rejected,422,"name is required and null is not a value",generated
+56,missing,name,"empty string","""""",rejected,422,"name is required and an empty string counts as missing",generated
+57,missing,email,"field omitted","(field omitted)",rejected,422,"email is required and was not sent",generated
+58,missing,email,"explicit null",null,rejected,422,"email is required and null is not a value",generated
+59,missing,email,"empty string","""""",rejected,422,"email is required and an empty string counts as missing",generated
+60,missing,age,"field omitted","(field omitted)",rejected,422,"age is required and was not sent",generated
+61,missing,age,"explicit null",null,rejected,422,"age is required and null is not a value",generated
+62,missing,age,"empty string","""""",rejected,422,"age is required and an empty string counts as missing",generated
+63,missing,role,"field omitted","(field omitted)",rejected,422,"role is required and was not sent",generated
+64,missing,role,"explicit null",null,rejected,422,"role is required and null is not a value",generated
+65,missing,role,"empty string","""""",rejected,422,"role is required and an empty string counts as missing",generated
+66,missing,birthday,"optional field omitted","(field omitted)",accepted,201,"birthday is optional, so leaving it out is fine",generated
+67,missing,birthday,"optional field null",null,accepted,201,"birthday is optional and nullable",generated
+68,missing,birthday,"optional field empty string","""""",accepted,201,"birthday is optional and an empty string is treated as not provided",generated
+69,missing,phone,"optional field omitted","(field omitted)",accepted,201,"phone is optional, so leaving it out is fine",generated
+70,missing,phone,"optional field null",null,accepted,201,"phone is optional and nullable",generated
+71,missing,phone,"optional field empty string","""""",accepted,201,"phone is optional and an empty string is treated as not provided",generated
+72,missing,newsletter,"optional field omitted","(field omitted)",accepted,201,"newsletter is optional, so leaving it out is fine",generated
+73,missing,newsletter,"optional field null",null,accepted,201,"newsletter is optional and nullable",generated
+74,missing,newsletter,"optional field empty string","""""",accepted,201,"newsletter is optional and an empty string is treated as not provided",generated

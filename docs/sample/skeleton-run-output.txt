@@ -1,0 +1,80 @@
+
+   PASS  Tests\Feature\CreateUserGeneratedTest
+  ✓ 001 valid name typical valid value                                   0.14s  
+  ✓ 002 valid name arabic text                                           0.01s  
+  ✓ 003 valid email typical valid value                                  0.01s  
+  ✓ 004 valid email plus tagged address                                  0.01s  
+  ✓ 005 valid age typical valid value                                    0.01s  
+  ✓ 006 valid role allowed value admin                                   0.01s  
+  ✓ 007 valid role allowed value editor                                  0.01s  
+  ✓ 008 valid role allowed value viewer                                  0.01s  
+  ✓ 009 valid birthday typical valid value                               0.01s  
+  ✓ 010 valid phone typical valid value                                  0.01s  
+  ✓ 011 valid phone national format without plus                         0.01s  
+  ✓ 012 valid newsletter true                                            0.01s  
+  ✓ 013 valid newsletter false                                           0.01s  
+  ✓ 014 boundary name just below the minimum 1 character                 0.01s  
+  ✓ 015 boundary name the minimum 2 characters                           0.01s  
+  ✓ 016 boundary name just below the maximum 19 characters               0.01s  
+  ✓ 017 boundary name the maximum 20 characters                          0.01s  
+  ✓ 018 boundary name just above the maximum 21 characters               0.01s  
+  ✓ 019 boundary email just below the maximum 59 characters              0.01s  
+  ✓ 020 boundary email the maximum 60 characters                         0.01s  
+  ✓ 021 boundary email just above the maximum 61 characters              0.01s  
+  ✓ 022 boundary age just below the minimum 17                           0.01s  
+  ✓ 023 boundary age the minimum 18                                      0.01s  
+  ✓ 024 boundary age just below the maximum 98                           0.01s  
+  ✓ 025 boundary age the maximum 99                                      0.01s  
+  ✓ 026 boundary age just above the maximum 100                          0.01s  
+  ✓ 027 boundary birthday just below the minimum 1949 12 31              0.01s  
+  ✓ 028 boundary birthday the minimum 1950 01 01                         0.01s  
+  ✓ 029 boundary birthday the maximum 2008 12 31                         0.01s  
+  ✓ 030 boundary birthday just above the maximum 2009 01 01              0.01s  
+  ✓ 031 boundary phone just below the minimum 6 digits                   0.01s  
+  ✓ 032 boundary phone the minimum 7 digits                              0.01s  
+  ✓ 033 boundary phone the maximum 15 digits                             0.01s  
+  ✓ 034 boundary phone just above the maximum 16 digits                  0.01s  
+  ✓ 035 invalid name number instead of text                              0.01s  
+  ✓ 036 invalid email malformed email has no at sign                     0.01s  
+  ✓ 037 invalid email malformed email has no local part                  0.01s  
+  ✓ 038 invalid email malformed email has no domain                      0.01s  
+  ✓ 039 invalid email malformed email has two at signs                   0.01s  
+  ✓ 040 invalid email malformed email contains a space                   0.01s  
+  ✓ 041 invalid email duplicate of an existing value                     0.01s  
+  ✓ 042 invalid age text instead of integer                              0.01s  
+  ✓ 043 invalid age fractional number                                    0.01s  
+  ✓ 044 invalid role value outside the allowed set                       0.01s  
+  ✓ 045 invalid role wrong letter case                                   0.01s  
+  ✓ 046 invalid birthday bad date is not a date                          0.01s  
+  ✓ 047 invalid birthday bad date is a calendar date that does not exis… 0.01s  
+  ✓ 048 invalid birthday bad date is not in y m d format                 0.01s  
+  ✓ 049 invalid birthday bad date has month 13                           0.01s  
+  ✓ 050 invalid phone letters in phone number                            0.01s  
+  ✓ 051 invalid phone double plus prefix                                 0.01s  
+  ✓ 052 invalid newsletter word instead of boolean                       0.01s  
+  ✓ 053 invalid newsletter number outside 0 and 1                        0.01s  
+  ✓ 054 missing name field omitted                                       0.01s  
+  ✓ 055 missing name explicit null                                       0.01s  
+  ✓ 056 missing name empty string                                        0.01s  
+  ✓ 057 missing email field omitted                                      0.01s  
+  ✓ 058 missing email explicit null                                      0.01s  
+  ✓ 059 missing email empty string                                       0.01s  
+  ✓ 060 missing age field omitted                                        0.01s  
+  ✓ 061 missing age explicit null                                        0.01s  
+  ✓ 062 missing age empty string                                         0.01s  
+  ✓ 063 missing role field omitted                                       0.01s  
+  ✓ 064 missing role explicit null                                       0.01s  
+  ✓ 065 missing role empty string                                        0.01s  
+  ✓ 066 missing birthday optional field omitted                          0.01s  
+  ✓ 067 missing birthday optional field null                             0.01s  
+  ✓ 068 missing birthday optional field empty string                     0.01s  
+  ✓ 069 missing phone optional field omitted                             0.01s  
+  ✓ 070 missing phone optional field null                                0.01s  
+  ✓ 071 missing phone optional field empty string                        0.01s  
+  ✓ 072 missing newsletter optional field omitted                        0.01s  
+  ✓ 073 missing newsletter optional field null                           0.01s  
+  ✓ 074 missing newsletter optional field empty string                   0.01s  
+
+  Tests:    74 passed (155 assertions)
+  Duration: 0.73s
+
